@@ -1,0 +1,12 @@
+{
+  "party-companion": {
+    "instagram_username": "",
+    "secret": "IG_TOKEN_PARTY_COMPANION",
+    "token_created": ""
+  },
+  "uv-apps": {
+    "instagram_username": "",
+    "secret": "IG_TOKEN_UV_APPS",
+    "token_created": ""
+  }
+}

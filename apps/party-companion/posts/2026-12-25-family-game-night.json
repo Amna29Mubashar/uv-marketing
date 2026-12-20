@@ -1,0 +1,55 @@
+{
+  "id": "2026-12-25-family-game-night",
+  "type": "carousel",
+  "publish_at": "2026-12-25T17:00:00+05:00",
+  "template": "game_list",
+  "data": {
+    "tag": "Family night",
+    "headline": "5 games for a full house",
+    "intro": "No board, no cards, nothing to set up. Cousins, aunties and grandparents can all play.",
+    "games": [
+      {
+        "game": "Pictionary",
+        "sub": "Draw it.",
+        "how": "Get a word, draw it, and let your team shout until someone gets it.",
+        "rule": "worst artist in the family goes first."
+      },
+      {
+        "game": "Dumb Charades",
+        "sub": "Act it.",
+        "how": "Act out the word without a sound. Bollywood and Hollywood both count.",
+        "rule": "split teams by age. Elders usually win Bollywood."
+      },
+      {
+        "game": "Heads Up",
+        "sub": "Guess it.",
+        "how": "Phone on your forehead. Everyone gives clues. Tilt down when you get it, up to pass.",
+        "rule": "no spelling, and no saying part of the word."
+      },
+      {
+        "game": "Truth or Dare",
+        "sub": "Dare them.",
+        "how": "Choose Family and Mild, so nobody has to leave the room.",
+        "rule": "skip a dare and you make the chai."
+      },
+      {
+        "game": "Would You Rather",
+        "sub": "Argue about it.",
+        "how": "Read the choice, pick a side, then defend it like it's your job.",
+        "rule": "everyone votes on three. No switching sides."
+      }
+    ],
+    "end": "All five in one app",
+    "end_sub": "Party Companion is free to download, and every game works offline."
+  },
+  "caption": "Full house tonight and everyone's on their phone? Fix it with one phone 📱\n\n5 games that work for every age:\n\n🎨 Pictionary\n🎭 Dumb Charades\n🙌 Heads Up\n🔥 Truth or Dare (pick Family + Mild)\n⚖️ Would You Rather\n\nSave this for the next time someone says \"so… what do we do now?\"\n\nAll five are in Party Companion. Free, and it works offline. Link in bio 🎉\n\nWho in your family takes games way too seriously? Tag them 👇\n\n#familygamenight #partygames #charades #gamenight",
+  "media": [
+    "2026-12-25-family-game-night-1.jpg",
+    "2026-12-25-family-game-night-2.jpg",
+    "2026-12-25-family-game-night-3.jpg",
+    "2026-12-25-family-game-night-4.jpg",
+    "2026-12-25-family-game-night-5.jpg",
+    "2026-12-25-family-game-night-6.jpg",
+    "2026-12-25-family-game-night-7.jpg"
+  ]
+}

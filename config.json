@@ -1,0 +1,8 @@
+{
+  "media_base_url": "",
+  "api_version": "v26.0",
+  "timezone": "Asia/Karachi",
+  "max_hours_late": 12,
+  "max_attempts": 3,
+  "token_warn_after_days": 45
+}
