@@ -16,7 +16,7 @@ for name in sorted({a.account for a in apps()}):
                 for i in call("GET", f"{m['id']}/insights", metric="reach,views,saved,shares").get("data", []): row[i["name"]] = i["values"][0]["value"]
             except InstagramError as err: row["note"] = str(err)
             rows.append(row)
-        followers = call("GET", "me", fields="followers_count").get("followers_count")
+        followers = call("GET", uid, fields="followers_count").get("followers_count")
         (ROOT / "results").mkdir(exist_ok=True)
         store(ROOT / "results" / f"{name}.json", {"checked": datetime.now(timezone.utc).isoformat(timespec="seconds"), "followers": followers, "posts": rows})
         print(name, "saved", len(rows), "posts")

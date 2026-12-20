@@ -35,17 +35,23 @@ to `publish.yml` and `results.yml` next to the existing two.
 posts are visible to anyone who looks. Never put keys, passwords or private plans in it.
 
 1. **Turn on the picture address.** Repo Settings > Pages > Deploy from a branch > `main`, `/ (root)` > Save.
-   Put the address it shows in `config.json` as `media_base_url`.
+   The address should match `media_base_url` in `config.json`.
 2. **Set the account.** In `accounts.json`, set `instagram_username` to the exact page name, without @.
    The publisher refuses to post to any other account.
-3. **Get the Instagram key.**
-   - Go to developers.facebook.com, choose My Apps, and create a **Business** type app.
-   - Add the **Instagram** product, then open **API setup with Instagram business login**.
-   - Add the Party Companion Instagram account and click **Generate token** next to it.
-   - Allow basic access, content publishing and insights. Copy the key; don't send it to anyone or paste it in a chat.
-   - You shouldn't need Meta's App Review, because the app only serves your own account.
+3. **Get the Instagram key** (on a computer, not the phone app).
+   - At developers.facebook.com/apps, click **Create App**. Choose the use case **Manage messaging & content on Instagram**.
+   - Go to **Use cases > Customize > API setup with Unified login**. If it asks for a business portfolio, create or pick one
+     and add the Instagram page to it.
+   - Under **Configure your app**, click **Create new configuration**. Keep the defaults and add `instagram_manage_insights`.
+     Click **Use this configuration**. The preview shows whether the key expires.
+   - Under **Generate access tokens**, click **Add account** and add the page as an **Instagram Tester**.
+   - On instagram.com, logged in as that page, accept it: **Settings > Website permissions > Apps and websites > Tester Invites**.
+   - Back in Meta, refresh, click **Generate token**, choose the page, and copy the key. It is shown once. Never paste it in a chat.
+   - You shouldn't need Meta's App Review, because the app only serves your own page.
+   - If you only see "API setup with Instagram login", that works too: **Add account**, then **Generate token**. Those keys last 60 days.
 4. **Lock the key in GitHub.** Settings > Secrets and variables > Actions > New repository secret.
-   Name: `IG_TOKEN_PARTY_COMPANION`. Value: the key. Set that account's `token_created` in `accounts.json` to today, like `2026-12-21`.
+   Name: `IG_TOKEN_PARTY_COMPANION`. Value: the key. If the key expires, also set that account's
+   `token_created` in `accounts.json` to today, like `2026-12-21`; if it never expires, leave it empty.
 5. **Practise.** Actions > Publish approved posts > Run workflow, with "Practice run" ticked.
    This lists what is waiting. It does not contact Instagram, so also run "Collect results", which tests the key.
 6. **Turn it on.** Settings > Secrets and variables > Actions > Variables > New: `AUTOPILOT` = `on`.
@@ -53,7 +59,7 @@ posts are visible to anyone who looks. Never put keys, passwords or private plan
 **To stop everything:** change `AUTOPILOT` to `off`. **To pause one app:** set `active` to `false` in its `app.json`.
 
 ## Renewing the key
-Keys last 60 days. From day 45, GitHub opens an issue to remind you. Repeat steps 3 and 4 with a new key.
+Only needed if your key expires. GitHub opens an issue to remind you 45 days after `token_created`. Repeat steps 3 and 4 with a new key.
 
 ## Adding a finished Reel
 Put the .mp4 in that app's `media/` folder and add a file in its `posts/`:

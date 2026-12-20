@@ -2,13 +2,16 @@
 import os
 import requests
 from apps import ACCOUNTS, CONFIG
-HOST = os.environ.get("IG_HOST", "https://graph.instagram.com")
+
+def old_style(): return (_key or "").startswith("IG")  # older "Instagram login" keys start with IG, newer "Unified login" ones don't
+def host(): return os.environ.get("IG_HOST") or ("https://graph.instagram.com" if old_style() else "https://graph.facebook.com")
+
 class InstagramError(Exception): pass
 _key = None  # the key of the account in use
 
 def call(method, path, **params):
     try:
-        r = requests.request(method, f"{HOST}/{CONFIG['api_version']}/{path}", timeout=60,
+        r = requests.request(method, f"{host()}/{CONFIG['api_version']}/{path}", timeout=60,
             headers={"Authorization": "Bearer " + (_key or "")},
             **({"data": params} if method == "POST" else {"params": params}))
         body = r.json()
@@ -24,8 +27,13 @@ def use_account(name):
     global _key
     a = ACCOUNTS[name]; _key = os.environ.get(a["secret"])
     if not _key: raise InstagramError(f"No key saved for {name}: add the GitHub secret {a['secret']}")
-    me = call("GET", "me", fields="user_id,username")
+    if old_style():
+        me = call("GET", "me", fields="user_id,username")
+        found = {me["username"].lower(): me["user_id"]}
+    else:
+        rows = call("GET", "me/assigned_instagram_accounts", fields="id,username").get("data", [])
+        found = {r["username"].lower(): r["id"] for r in rows}
     want = a["instagram_username"].lstrip("@").lower()
-    if not want or me["username"].lower() != want:
-        raise InstagramError(f"Key belongs to @{me['username']} but accounts.json says '@{want}'. Stopped.")
-    return me["user_id"]
+    if not want or want not in found:
+        raise InstagramError(f"Key belongs to {', '.join('@' + n for n in found) or 'no page'} but accounts.json says '@{want}'. Stopped.")
+    return found[want]
